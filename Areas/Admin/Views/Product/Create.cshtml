@@ -1,0 +1,62 @@
+﻿@model ClothingStoreWeb.Models.Product
+
+@{
+    ViewData["Title"] = "Thêm Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Thêm sản phẩm mới</h1>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="control-label font-weight-bold">Tên sản phẩm</label>
+                            <input asp-for="ProductName" class="form-control" required />
+                            <span asp-validation-for="ProductName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label font-weight-bold">Mô tả</label>
+                            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="control-label font-weight-bold">Danh mục</label>
+                            <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label font-weight-bold">Giá gốc (VNĐ)</label>
+                            <input asp-for="BasePrice" class="form-control" type="number" />
+                            <span asp-validation-for="BasePrice" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label font-weight-bold">Hình ảnh (Chọn nhiều)</label>
+                            <input type="file" name="images" class="form-control-file" multiple accept="image/*" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group pt-3 border-top">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Tạo sản phẩm
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

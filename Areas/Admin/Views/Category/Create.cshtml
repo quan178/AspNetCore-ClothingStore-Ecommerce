@@ -1,0 +1,33 @@
+﻿@model ClothingStoreWeb.Models.Category
+
+@{
+    ViewData["Title"] = "Thêm mới Danh mục";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Thêm danh mục mới</h1>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="form-group">
+                    <label class="control-label">Tên danh mục</label>
+                    <input asp-for="CategoryName" class="form-control" required />
+                    <span asp-validation-for="CategoryName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group pt-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu lại
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

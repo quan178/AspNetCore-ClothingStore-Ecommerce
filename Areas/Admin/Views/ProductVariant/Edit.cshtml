@@ -1,0 +1,54 @@
+﻿@model ClothingStoreWeb.Models.ProductVariant
+@{
+    var product = ViewBag.Product as ClothingStoreWeb.Models.Product;
+    ViewData["Title"] = "Sửa biến thể";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Cập nhật biến thể</h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="VariantId" />
+                <input type="hidden" asp-for="ProductId" />
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Sản phẩm</label>
+                    <input type="text" class="form-control" value="@product?.ProductName" disabled />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Màu sắc</label>
+                            <input asp-for="Color" class="form-control" required />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Kích thước</label>
+                            <input asp-for="Size" class="form-control" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Số lượng tồn kho</label>
+                    <input asp-for="Stock" type="number" class="form-control" min="0" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Giá riêng</label>
+                    <input asp-for="Price" type="number" class="form-control" />
+                </div>
+
+                <hr />
+                <button type="submit" class="btn btn-success btn-block">Cập nhật</button>
+                <a asp-action="Index" asp-route-productId="@Model.ProductId" class="btn btn-secondary btn-block">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>

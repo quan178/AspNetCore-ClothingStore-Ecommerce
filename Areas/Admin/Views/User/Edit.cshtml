@@ -1,0 +1,41 @@
+﻿@model ClothingStoreWeb.Models.User
+
+@{
+    ViewData["Title"] = "Cập nhật người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Phân quyền tài khoản: @Model.Email</h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="UserId" />
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Họ và tên</label>
+                    <input asp-for="FullName" class="form-control" disabled />
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Email</label>
+                    <input asp-for="Email" class="form-control" disabled />
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold text-danger">Vai trò (Role)</label>
+                    <select asp-for="RoleId" class="form-control" asp-items="ViewBag.RoleId"></select>
+                    <small class="form-text text-muted">
+                        Lưu ý: Nếu chọn "Admin", người dùng này sẽ có toàn quyền truy cập trang quản trị.
+                    </small>
+                </div>
+
+                <hr />
+                <button type="submit" class="btn btn-success btn-block">Cập nhật quyền</button>
+                <a asp-action="Index" class="btn btn-secondary btn-block">Quay lại danh sách</a>
+            </form>
+        </div>
+    </div>
+</div>

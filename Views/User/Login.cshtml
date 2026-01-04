@@ -1,0 +1,96 @@
+﻿@model ClothingStoreWeb.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css">
+<style>
+    .divider-text {
+        position: relative;
+        text-align: center;
+        margin-top: 15px;
+        margin-bottom: 15px;
+    }
+
+        .divider-text span {
+            padding: 7px;
+            font-size: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .divider-text:after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            border-bottom: 1px solid #ddd;
+            top: 55%;
+            left: 0;
+            z-index: 1;
+        }
+
+    .btn-facebook {
+        background-color: #405D9D;
+        color: #fff;
+    }
+
+    .btn-twitter {
+        background-color: #42AEEC;
+        color: #fff;
+    }
+</style>
+<div class="container">
+    <div class="card bg-light">
+        <article class="card-body mx-auto" style="width: 400px;">
+            <h4 class="card-title mt-3 text-center">Đăng nhập</h4>
+            <p class="text-center">Bắt đầu với tài khoản miễn phí của bạn</p>
+            <p>
+                <a href="" class="btn btn-block btn-twitter"> <i class="fab fa-twitter"></i>   Đăng nhập bằng Twitter</a>
+                <a href="" class="btn btn-block btn-facebook"> <i class="fab fa-facebook-f"></i>   Đăng nhập bằng facebook</a>
+            </p>
+            <p class="divider-text">
+                <span class="bg-light">Hoặc</span>
+            </p>
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <!-- form-group EMAIL// -->
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">
+                                <i class="fa fa-envelope"></i>
+                                <span class="text-danger ml-1 font-weight-bold">*</span>
+                            </span>
+                        </div>
+                        <input asp-for="@Model.Email" class="form-control" placeholder="Nhập email">
+                    </div>
+                    <span asp-validation-for="@Model.Email" class="text-danger mt-1"></span>
+                </div>
+                <!-- form-group PASSWORD.// -->
+                <div class="form-group">
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text">
+                                <i class="fa fa-lock"></i>
+                                <span class="text-danger ml-1 font-weight-bold">*</span>
+                            </span>
+                        </div>
+                        <input asp-for="@Model.Password" class="form-control" placeholder="Nhập mật khẩu" type="password">
+                    </div>
+                    <span asp-validation-for="@Model.Password" class="text-danger mt-1"></span>
+                </div>
+                <!-- form-group// -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary btn-block"> Đăng nhập  </button>
+                </div>
+                <!-- form-group// -->
+                <p class="text-center">Bạn chưa có tài khoản? <a asp-controller="User" asp-action="Register">Đăng ký</a> </p>
+            </form>
+        </article>
+    </div> <!-- card.// -->
+
+</div>

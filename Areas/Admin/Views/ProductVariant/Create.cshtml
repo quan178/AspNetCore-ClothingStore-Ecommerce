@@ -1,0 +1,57 @@
+﻿@model ClothingStoreWeb.Models.ProductVariant
+@{
+    var product = ViewBag.Product as ClothingStoreWeb.Models.Product;
+    ViewData["Title"] = "Thêm biến thể";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card shadow mb-4" style="max-width: 600px; margin: 0 auto;">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Thêm Size/Màu cho: @product?.ProductName</h6>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <input type="hidden" asp-for="ProductId" />
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Màu sắc (Color)</label>
+                            <input asp-for="Color" class="form-control" placeholder="Ví dụ: Đỏ, Xanh..." required />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="font-weight-bold">Kích thước (Size)</label>
+                            <select asp-for="Size" class="form-control">
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                                <option value="FreeSize">FreeSize</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Số lượng tồn kho (Stock)</label>
+                    <input asp-for="Stock" type="number" class="form-control" min="0" value="10" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="font-weight-bold">Giá riêng (Optional)</label>
+                    <input asp-for="Price" type="number" class="form-control" placeholder="Để trống nếu dùng giá gốc của sản phẩm" />
+                    <small class="form-text text-muted">Chỉ nhập nếu Size/Màu này có giá khác với giá gốc (@product?.BasePrice.ToString("#,##0") đ).</small>
+                </div>
+
+                <hr />
+                <button type="submit" class="btn btn-primary btn-block">Lưu lại</button>
+                <a asp-action="Index" asp-route-productId="@Model.ProductId" class="btn btn-secondary btn-block">Hủy bỏ</a>
+            </form>
+        </div>
+    </div>
+</div>

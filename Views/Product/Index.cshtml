@@ -1,0 +1,10 @@
+﻿@model IEnumerable<ClothingStoreWeb.ViewModels.ProductItemViewModel>
+@{
+	ViewData["Title"] = "Index";
+	Layout = "ProductListTemplate";
+}
+
+@await Html.PartialAsync("ProductItem", Model)
+
+
+

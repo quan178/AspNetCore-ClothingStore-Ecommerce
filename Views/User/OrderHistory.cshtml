@@ -1,0 +1,79 @@
+﻿@model IEnumerable<ClothingStoreWeb.Models.Order>
+
+@{
+    ViewData["Title"] = "Lịch sử mua hàng";
+}
+
+<div class="container p-t-80 p-b-50">
+    <div class="bor10 p-lr-40 p-t-30 p-b-40 m-l-63 m-r-40 m-lr-0-xl p-lr-15-sm">
+        <h4 class="mtext-109 cl2 p-b-30">
+            Lịch sử đơn hàng của bạn
+        </h4>
+
+        <div class="wrap-table-shopping-cart">
+            <table class="table-shopping-cart">
+                <tr class="table_head">
+                    <th class="column-1 p-l-30">Mã đơn</th>
+                    <th class="column-2">Ngày đặt</th>
+                    <th class="column-3">Tổng tiền</th>
+                    <th class="column-4">Trạng thái</th>
+                    <th class="column-5">Hành động</th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr class="table_row">
+                        <td class="column-1 p-l-30">#@item.OrderId</td>
+                        <td class="column-2">@item.CreatedAt?.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="column-3">@item.TotalAmount.ToString("#,##0") đ</td>
+                        <td class="column-4">
+                            @if (item.OrderStatus == "Pending")
+                            {
+                                <span class="badge bg-warning text-dark">Đang xử lý</span>
+                            }
+                            else if (item.OrderStatus == "Shipping")
+                            {
+                                <span class="badge bg-info text-dark">Đang giao hàng</span>
+                            }
+                            else if (item.OrderStatus == "Completed")
+                            {
+                                <span class="badge bg-success">Hoàn thành</span>
+                            }
+                            else if (item.OrderStatus == "Cancelled")
+                            {
+                                <span class="badge bg-danger">Đã hủy</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">@item.OrderStatus</span>
+                            }
+                        </td>
+                        <td class="column-5">
+                            <a asp-action="OrderDetail" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-primary">
+                                Xem chi tiết
+                            </a>
+                            @if (item.OrderStatus == "Pending")
+                            {
+                                <a asp-action="CancelOrder" asp-route-id="@item.OrderId"
+                                   class="btn btn-sm btn-outline-danger"
+                                   onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?');">
+                                    Hủy đơn
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center p-t-20">
+                <p>Bạn chưa có đơn hàng nào.</p>
+                <a asp-controller="Home" asp-action="Index" class="stext-101 cl0 size-101 bg1 bor1 hov-btn1 p-lr-15 trans-04 m-t-10 d-inline-flex flex-c-m">
+                    Mua sắm ngay
+                </a>
+            </div>
+        }
+    </div>
+</div>

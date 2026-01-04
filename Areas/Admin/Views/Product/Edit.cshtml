@@ -1,0 +1,110 @@
+﻿@model ClothingStoreWeb.Models.Product
+
+@{
+    ViewData["Title"] = "Sửa Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Cập nhật: @Model.ProductName</h1>
+    </div>
+
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input type="hidden" asp-for="ProductId" />
+        <input type="hidden" asp-for="CreatedAt" /> <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Thông tin chung</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="control-label">Tên sản phẩm</label>
+                            <input asp-for="ProductName" class="form-control" />
+                            <span asp-validation-for="ProductName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Mô tả</label>
+                            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Ảnh hiện có</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var img in Model.ProductImages)
+                            {
+                                <div class="col-md-3 text-center mb-3" id="img-container-@img.ImageId">
+                                    <img src="@img.ImageUrl" class="img-thumbnail" style="height: 100px; object-fit: cover;" />
+                                    <div class="mt-2">
+                                        @if (img.IsPrimary == true)
+                                        {
+                                            <span class="badge badge-success">Ảnh chính</span>
+                                        }
+                                        else
+                                        {
+                                            <button type="button" class="btn btn-sm btn-danger btn-delete-img" data-id="@img.ImageId">
+                                                <i class="fas fa-trash"></i> Xóa
+                                            </button>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Thiết lập</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-group">
+                            <label class="control-label">Danh mục</label>
+                            <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Giá gốc</label>
+                            <input asp-for="BasePrice" class="form-control" />
+                            <span asp-validation-for="BasePrice" class="text-danger"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label">Thêm ảnh mới</label>
+                            <input type="file" name="newImages" class="form-control-file" multiple accept="image/*" />
+                        </div>
+                        <hr />
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-save"></i> Cập nhật
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary btn-block">Hủy bỏ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        // Xử lý nút xóa ảnh bằng AJAX
+        $(document).ready(function(){
+            $(".btn-delete-img").click(function(){
+                var btn = $(this);
+                var id = btn.data("id");
+                if(confirm("Bạn chắc chắn muốn xóa ảnh này?")){
+                    $.post("/Admin/Product/DeleteImage", { imageId: id }, function(){
+                        $("#img-container-" + id).remove();
+                    });
+                }
+            });
+        });
+    </script>
+}

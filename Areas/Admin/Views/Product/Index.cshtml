@@ -1,0 +1,76 @@
+﻿@model IEnumerable<ClothingStoreWeb.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý Sản phẩm";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Danh sách Sản phẩm</h1>
+        <a asp-action="Create" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Thêm mới
+        </a>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">@TempData["Message"]</div>
+    }
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Dữ liệu sản phẩm</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Giá gốc</th>
+                            <th style="width: 250px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            // Lấy ảnh chính
+                            var primaryImg = item.ProductImages.FirstOrDefault(x => x.IsPrimary == true)?.ImageUrl;
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(primaryImg))
+                                    {
+                                        <img src="@primaryImg" width="50" height="50" style="object-fit: cover; border: 1px solid #ddd;" />
+                                    }
+                                    else
+                                    {
+                                        <span>No Img</span>
+                                    }
+                                </td>
+                                <td>@item.ProductName</td>
+                                <td>@item.Category?.CategoryName</td>
+                                <td>@item.BasePrice.ToString("#,##0") đ</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-warning btn-sm" title="Sửa thông tin">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+
+                                    <a asp-controller="ProductVariant" asp-action="Index" asp-route-productId="@item.ProductId" class="btn btn-info btn-sm" title="Quản lý Size/Màu">
+                                        <i class="fas fa-tags"></i> Biến thể
+                                    </a>
+
+                                    <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm" onclick="return confirm('Xóa sản phẩm này?');" title="Xóa">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
